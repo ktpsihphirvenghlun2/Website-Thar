@@ -1,0 +1,3408 @@
+@ -0,0 +1,3408 @@
+<!DOCTYPE html>
+<html lang="mz">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kristian Thalai Pawl - Sihphir Venghlun Branch</title>
+    <meta name="description"
+        content="Kristian Thalai Pawl (KTP), Sihphir Venghlun Branch. Presbyterian Church of India, Mizoram Synod. 'Rawngbawl tura chhandam.'" />
+    <meta name="theme-color" content="#0a1122" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./ktp-icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./ktp-icon.svg" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        /* ===== DESIGN TOKENS ===== */
+        :root {
+            /* Primary palette - Deep Ocean Blues */
+            --navy-900: #0a1122;
+            --navy-800: #111c35;
+            --navy-700: #1e2e54;
+            --navy-600: #1d3b7a;
+
+            /* Accent - Sapphire */
+            --sapphire-600: #2563eb;
+            --sapphire-500: #3b82f6;
+            --sapphire-400: #60a5fa;
+            --sapphire-100: #dbeafe;
+            --sapphire-50: #eff6ff;
+
+            /* Warm Accent - Amber/Gold */
+            --amber-500: #f59e0b;
+            --amber-400: #fbbf24;
+            --amber-300: #fcd34d;
+            --amber-100: #fef3c7;
+
+            /* Neutrals */
+            --white: #ffffff;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+
+            /* Surfaces & Text */
+            --surface: var(--white);
+            --surface-raised: var(--gray-50);
+            --surface-card: var(--white);
+            --text-primary: var(--gray-900);
+            --text-secondary: var(--gray-600);
+            --text-muted: var(--gray-400);
+            --border-default: var(--gray-200);
+            --border-subtle: var(--gray-100);
+
+            /* Spacing & Radii */
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+            /* Transitions */
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* ===== DARK MODE ===== */
+        body.dark {
+            --surface: var(--navy-900);
+            --surface-raised: var(--navy-800);
+            --surface-card: var(--navy-800);
+            --text-primary: var(--gray-100);
+            --text-secondary: var(--gray-300);
+            --text-muted: var(--gray-400);
+            --border-default: rgba(255, 255, 255, 0.1);
+            --border-subtle: rgba(255, 255, 255, 0.05);
+        }
+
+        /* ===== RESET & BASE ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--surface-raised);
+            color: var(--text-primary);
+            font-size: 15px;
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.2s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* ===== SCROLL PROGRESS ===== */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--sapphire-500), var(--amber-400));
+            z-index: 9999;
+            transition: width 0.05s linear;
+        }
+
+        /* ===== ANNOUNCEMENT BAR ===== */
+        .announcement-bar {
+            background: var(--navy-900);
+            color: var(--gray-300);
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 0.6rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .announcement-left {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .live-clock {
+            font-size: 0.72rem;
+            color: var(--amber-400);
+            font-weight: 600;
+        }
+
+        .social-row {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .social-row a {
+            width: 24px;
+            height: 24px;
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: white;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .social-row a:hover {
+            background: var(--sapphire-500);
+            transform: translateY(-2px);
+        }
+
+        /* ===== HEADER ===== */
+        .site-header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border-default);
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .header-brand {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--navy-800), var(--sapphire-600));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: -0.05em;
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-info h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--text-primary);
+        }
+
+        .header-info .subtitle {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .header-badge {
+            display: inline-block;
+            margin-top: 0.25rem;
+            background: var(--sapphire-50);
+            color: var(--sapphire-600);
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 0.15rem 0.6rem;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--sapphire-100);
+        }
+
+        body.dark .header-badge {
+            background: rgba(59, 130, 246, 0.15);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .header-right {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.5rem;
+        }
+
+        .header-verse {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            max-width: 280px;
+            line-height: 1.4;
+        }
+
+        .header-verse cite {
+            font-style: normal;
+            font-weight: 600;
+            font-size: 0.75rem;
+            color: var(--sapphire-500);
+            display: block;
+        }
+
+        .theme-toggle {
+            padding: 0.4rem 0.8rem;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border-default);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: all 0.2s;
+        }
+
+        #installBtn[hidden] {
+            display: none;
+        }
+
+        .theme-toggle:hover {
+            background: var(--border-subtle);
+            color: var(--text-primary);
+        }
+
+        /* ===== NAVIGATION ===== */
+        .main-nav {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border-default);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+        }
+
+        .nav-link {
+            padding: 1rem 1.2rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--sapphire-600);
+            border-bottom-color: var(--sapphire-600);
+            background: var(--border-subtle);
+        }
+
+        .hamburger {
+            display: none;
+            padding: 1rem 0;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 50%, var(--navy-600) 100%);
+            color: white;
+            padding: 5rem 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            pointer-events: none;
+        }
+
+        .hero-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--amber-400);
+            margin-bottom: 1rem;
+        }
+
+        .hero h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.2;
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: var(--gray-300);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all 0.2s var(--ease-out);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--sapphire-500);
+            color: white;
+            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: var(--sapphire-600);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+        }
+
+        /* ===== STATS BAR ===== */
+        .stats-bar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border-default);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            max-width: 1200px;
+            margin: 0 auto;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-card {
+            padding: 1.5rem;
+            text-align: center;
+            border-right: 1px solid var(--border-default);
+        }
+
+        .stat-card:last-child {
+            border-right: none;
+        }
+
+        .stat-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--sapphire-600);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: 0.4rem;
+        }
+
+        /* ===== TICKER ===== */
+        .ticker {
+            background: var(--navy-900);
+            color: white;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            font-size: 0.8rem;
+        }
+
+        .ticker-badge {
+            background: var(--amber-500);
+            color: var(--navy-900);
+            font-weight: 800;
+            padding: 0.6rem 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+            z-index: 2;
+        }
+
+        .ticker-track {
+            display: flex;
+            gap: 3rem;
+            padding: 0.6rem 2rem;
+            animation: tickerScroll 25s linear infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes tickerScroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .ticker-item span {
+            color: var(--amber-400);
+            font-weight: 600;
+            margin-right: 0.4rem;
+        }
+
+        /* ===== MAIN PAGE LAYOUT ===== */
+        .page-layout {
+            max-width: 1200px;
+            margin: 2.5rem auto;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 2px solid var(--border-default);
+        }
+
+        .section-header h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .section-header a {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--sapphire-600);
+        }
+
+        /* ===== BIO DATA & HISTORY SECTION (#about) ===== */
+        .bio-section {
+            background: var(--surface-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-md);
+            margin-top: 3rem;
+            margin-bottom: 2rem;
+            grid-column: 1 / -1;
+            /* Spans full width of the layout */
+        }
+
+        .bio-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .bio-header h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+
+        .bio-header .bio-subtitle {
+            font-size: 0.9rem;
+            color: var(--sapphire-600);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .bio-story {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            padding: 1.5rem;
+            background: var(--surface-raised);
+            border-left: 4px solid var(--amber-500);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+        }
+
+        .bio-story strong {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .bio-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+        }
+
+        .bio-card {
+            background: var(--surface);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-md);
+            padding: 1.8rem;
+        }
+
+        .bio-card h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--sapphire-600);
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Pioneer OB Table */
+        .ob-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .ob-table th,
+        .ob-table td {
+            padding: 0.7rem 0.5rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .ob-table th {
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            width: 45%;
+        }
+
+        .ob-table td {
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .ob-table tr:last-child th,
+        .ob-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Pioneer Committee Grid */
+        .committee-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.6rem 1rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .committee-list li {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        .committee-list li span {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--sapphire-500);
+            font-weight: 700;
+        }
+
+        .bio-footer-note {
+            margin-top: 2rem;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, var(--navy-800), var(--navy-700));
+            color: white;
+            border-radius: var(--radius-md);
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .bio-footer-note span {
+            color: var(--amber-400);
+            font-weight: 700;
+        }
+
+        /* ===== FEATURED CARD ===== */
+        .card-featured {
+            background: var(--surface-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+            transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+        }
+
+        .card-featured:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .featured-visual {
+            height: 260px;
+            background: linear-gradient(135deg, var(--navy-800) 0%, var(--sapphire-600) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--amber-500);
+            color: var(--navy-900);
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 0.3rem 0.8rem;
+            border-radius: var(--radius-full);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .featured-visual h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            max-width: 500px;
+            z-index: 1;
+        }
+
+        .featured-body {
+            padding: 1.8rem;
+        }
+
+        .featured-date {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--sapphire-600);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .featured-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+
+        .featured-excerpt {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .read-more {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--sapphire-600);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .read-more:hover {
+            color: var(--sapphire-500);
+            gap: 0.6rem;
+        }
+
+        /* ===== GRID NEWS ARTICLES ===== */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .news-card {
+            background: var(--surface-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-md);
+            padding: 1.4rem;
+            transition: border-color 0.2s;
+        }
+
+        .news-card:hover {
+            border-color: var(--sapphire-500);
+        }
+
+        .news-card h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+            line-height: 1.3;
+        }
+
+        .news-card p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        /* ===== SIDEBAR WIDGETS ===== */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .widget {
+            background: var(--surface-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .widget-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-bottom: 2px solid var(--border-subtle);
+            padding-bottom: 0.6rem;
+            margin-bottom: 1.2rem;
+            color: var(--text-primary);
+        }
+
+        /* Leaderboard Table */
+        .points-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .point-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.8rem 1rem;
+            background: var(--surface-raised);
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .point-item.rank-1 {
+            border-left: 4px solid var(--amber-500);
+            background: var(--amber-100);
+            color: var(--navy-900);
+        }
+
+        .point-score {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            color: var(--sapphire-600);
+        }
+
+        .rank-1 .point-score {
+            color: var(--navy-900);
+        }
+
+        /* Schedule / Inkhawm Hunbi */
+        .schedule-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .schedule-item {
+            border-left: 3px solid var(--sapphire-500);
+            padding-left: 1rem;
+        }
+
+        .schedule-day {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--sapphire-600);
+            text-transform: uppercase;
+        }
+
+        .schedule-name {
+            font-weight: 700;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+
+        .schedule-time {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* ===== FOOTER ===== */
+        .site-footer {
+            background: var(--navy-900);
+            color: var(--gray-400);
+            padding: 4rem 1.5rem 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-about h3 {
+            color: white;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-col h4 {
+            color: white;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-col ul {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .footer-col a:hover {
+            color: var(--amber-400);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .page-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .bio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .announcement-bar {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+
+            .header-right {
+                display: none;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                background: var(--surface);
+                position: absolute;
+                top: 100%;
+                left: 0;
+                border-bottom: 1px solid var(--border-default);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+
+            .committee-list {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Scroll Progress Indicator -->
+    <div id="scroll-progress"></div>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="announcement-left">
+            <span>📍 Presbyterian Church of India, Mizoram Synod</span>
+            <span class="live-clock" id="clock">Aizawl Time: 00:00:00</span>
+        </div>
+        <div class="social-row">
+
+            <a href="https://instagram.com/ktp_sihphir_venghlun_branch?vrfl=MXB3M21xdzRnNWYxNA%3D%3D"
+                title="Instagram">IG</a>
+            <a href="https://youtube.com/@ktpsihphirvenghlun?si=4f0cxasv_XDmiSO0">YT</a>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-left">
+            <div class="header-brand">KTP</div>
+            <div class="header-info">
+                <h1>Sihphir Venghlun Branch</h1>
+                <div class="subtitle">Kristian Thalai Pawl</div>
+                <span class="header-badge">Rawngbawl Tura Chhandam</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="header-verse">
+                "Hrehawm tuar hi thalai tan a tha a ni."
+                <cite>Tirhkoh 20:35 / KTP Thuvawn</cite>
+            </div>
+            <button class="theme-toggle" id="themeBtn">
+                <span id="themeIcon">🌙</span> <span id="themeText">Dark Mode</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-links" id="navLinks">
+                <a href="#" class="nav-link active">Phekpui (Home)</a>
+                <a href="#about" class="nav-link">Chanchin</a>
+                <a href="#services" class="nav-link">Inkhawm Hunbi</a>
+                <a href="#groups" class="nav-link">Bial / Groups</a>
+                <a href="#downloads" class="nav-link">Thalaite Aw</a>
+                <a href="#contact" class="nav-link">Biakpawhna</a>
+            </div>
+            <button class="theme-toggle" id="installBtn" type="button" hidden>
+                <span aria-hidden="true">⬇</span> Install app
+            </button>
+            <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <span class="hero-label">Sihphir Venghlun Branch Website</span>
+        <h2>EPHESI 2:10
+
+
+
+            Thil ṭha ti atân Krista Isuaah chuan siama awmin, ama kutchhuak kan ni si a; chu thil ṭha tih chu kan awmna
+            tûrin Pathianin a buatsaih lâwk a ni.</h2>
+
+
+        <p>He Website hi KTP a kan document neih te dah that nan leh rawngbawl na zau zawk a tan May 04 2026 ah bul tan
+            ani a, November 30 2026 ah release a ni.
+        </p>
+        <div class="hero-actions">
+            <a href="#about" class="btn btn-primary">Branch Chanchin </a>
+            <a href="#services" class="btn btn-outline">Inkhawm Hunbi</a>
+        </div>
+    </section>
+
+    <!-- Stats Bar (Updated Established Year to 2012 based on Bio Data) -->
+    <div class="stats-bar">
+        <div class="stat-card">
+            <div class="stat-value">313</div>
+            <div class="stat-label">Member</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">194</div>
+            <div class="stat-label">Mipa</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">111</div>
+            <div class="stat-label">Hmeichhia</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">0</div>
+            <div class="stat-label">Fresher</div>
+        </div>
+    </div>
+
+    <!-- Live Ticker -->
+    <div class="ticker">
+        <div class="ticker-badge">Hriattirna Thar</div>
+        <div class="ticker-track">
+            <div class="ticker-item"><span>[ Branch OB Thlan thar ]</span> Ni 07.12.2026 (Thawhtan) zan ah kum 2027 a KTP hruaitu tur te thlan thar a ni.</div>
+            <div class="ticker-item"><span>[ BRANCH CHANCHIN ]</span> Sihphir Venghlun Branch din tan ni chu Dt 4.6.2012
+                a ni.</div>
+            <div class="ticker-item"><span>[ Rabboni News ]</span> Kartin chhuak chanchinbu Vol 24-na website-ah a
+                chhiar theih ta e.</div>
+        </div>
+    </div>
+
+    <!-- Main Page Layout -->
+    <main class="page-layout">
+
+        <!-- NEW SECTION: BIO DATA / BRANCH CHANCHIN (#about) -->
+        <section class="bio-section" id="about">
+            <div class="bio-header">
+                <span class="bio-subtitle">Branch History </span>
+                <h3>Sihphir Venghlun Branch KTP Chanchin</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Kohhran indan a nih a, Sihphir Vengthar Branch
+                    KTP atanga inbawl hrang ta te chanchin tlangpui.</p>
+            </div>
+
+            <div class="bio-story">
+                <p>
+                    <strong>Sihphir Vengthar Branch KTP</strong> atangin <strong>Sihphir Venghlun Branch</strong> hi a
+                    in bawl hrang a, Kohhran indan a nih in Branch thar hi a piang zui ve ta a ni.
+                </p>
+                <br />
+                <p>
+                    <strong>Dt 3.6.2012 (Sunday)</strong> chawhma ah Sihphir Venghlun Branch Church chu Bial Chairman
+                    <strong>Upa Lalduhawma'n</strong> a hawng a. Branch Church Committee-in a rel angin Branch KTP
+                    inthlan hun atan <strong>Dt 04.06.2012 (Thawhtan)</strong> zan ruat a ni.
+                </p>
+                <br />
+                <p>
+                    Inthlan Inkhawm hi <strong>Upa Khuangkunga'n</strong> min hruai a,
+                    <strong>Upa H.V Lalremruta'n</strong> inthlanna a pui. Sihphir Vengthar Br. KTP a Office Bearer
+                    dinglai a tel Pu Lalduhawma (Leader), Pu H.Z Lalbiaksanga (Secretary) leh Pu David H Lawmkima (Fin.
+                    Secretary) te chu Office Bearer atan thlan tlin sa ah ringin midang pathum thlan belh a ni a, thlan
+                    tlin te chu — <em>Pu PC Lalnunngila, Pu HV Lalfakmawia leh Pu V. Zonunsanga te an ni</em>.
+                </p>
+                <br />
+                <p>
+                    Inthlan zawh hian Inthlan pui tute khaihhruaiin Upa Rodinga inah post in siam rem a ni a. Branch
+                    Committee hmasa ber chuan <strong>Branch din tan ni atan Dt 04.06.2012</strong> hi kan pawm ta a ni.
+                </p>
+            </div>
+
+            <div class="bio-grid">
+                <!-- Pioneer OB Table -->
+                <div class="bio-card">
+                    <h4>📜 Office Bearers Hmasa Ber (2012)</h4>
+                    <table class="ob-table">
+                        <tr>
+                            <th>Leader</th>
+                            <td>Pu H.Z Lalbiaksanga</td>
+                        </tr>
+                        <tr>
+                            <th>Asst. Leader</th>
+                            <td>Pu P.C Lalnunngila</td>
+                        </tr>
+                        <tr>
+                            <th>Secretary</th>
+                            <td>Pu David H. Lawmkima</td>
+                        </tr>
+                        <tr>
+                            <th>Asst. Secretary</th>
+                            <td>Pu Lalduhawma</td>
+                        </tr>
+                        <tr>
+                            <th>Treasurer</th>
+                            <td>Pu V. Zonunsanga</td>
+                        </tr>
+                        <tr>
+                            <th>Finance Secretary</th>
+                            <td>Pu H.V Lalfakmawia</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Pioneer Committee Members Grid -->
+                <div class="bio-card">
+                    <h4>👥 Committee Member Ruat Hmasak Te</h4>
+                    <ul class="committee-list">
+                        <li><span>01.</span> Tv Lalnuntluanga Tlau</li>
+                        <li><span>02.</span> Nl Lalchhanchhuahi</li>
+                        <li><span>03.</span> Nl PC Rambuatsaihi</li>
+                        <li><span>04.</span> Tv Lalrinmawia</li>
+                        <li><span>05.</span> Tv Andrew Lalnunsanga</li>
+                        <li><span>06.</span> Pu H Lalremruata</li>
+                        <li><span>07.</span> Pu S. Vanlalrinchhana</li>
+                        <li><span>08.</span> Tv Moses Lalbiakzuala</li>
+                        <li><span>09.</span> Pu Vanlalruata</li>
+                        <li><span>10.</span> Nl Ngaihchingi</li>
+                        <li><span>11.</span> Pu Lalfamkima</li>
+                        <li><span>12.</span> Tv N Lalruatkima</li>
+                        <li><span>13.</span> Tv Ramtharnghaka</li>
+                        <li><span>14.</span> Pu Lalbiakdika</li>
+                        <li><span>15.</span> Pu H. Lalhmingthanga</li>
+                        <li><span>16.</span> Tv RK Zoremsanga</li>
+                        <li><span>17.</span> Nl Vanlalruati Ralte</li>
+                        <li><span>18.</span> Pu Lawmzuala Kawlni</li>
+                        <li><span>19.</span> Nl Lalzawmdiki</li>
+                        <li><span>20.</span> Nl Vanparhi</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bio-footer-note">
+                🤝 <strong>Lawmpuina Thilthleng:</strong> Sihphir Vengthar Br. KTP chuan Branch dinthar lawmpuinan leh
+                tanpuina ni fawmin <span>Rs 2,000/-</span> min rawn pe a, kan lawm hle a ni.
+            </div>
+        </section>
+
+        <!-- Left Column: Feed -->
+        <div class="main-content">
+            <div class="section-header">
+                <h3>Chanchin Kim Chang (Latest News)</h3>
+                <a href="#">Chanchin Thar →</a>
+            </div>
+
+            <!-- Featured Article -->
+            <article class="card-featured">
+                <div class="featured-visual">
+                    <span class="featured-badge">News</span>
+                    <h4>2026 KTP Branch Meet & Lawmthu Sawina Inkhawm</h4>
+                </div>
+                <div class="featured-body">
+                    <div class="featured-date">July 10, 2026 • Branch News</div>
+                    <h3 class="featured-title">Sihphir Venghlun Branch intawkhawm pui ber tluangtakin neih a ni</h3>
+                    <p class="featured-excerpt">
+                        Kumin 2026 chhunga Branch hmalakna hrang hrang thlirletna leh hruaitu thar inhlanna inkhawm chu
+                        Kohhran Biak Inpui-ah tluang taka neih a ni. Member kal khawm an thahnem hle.
+                    </p>
+                    <a href="#" class="read-more">Chhiar Chhunzawm rawh →</a>
+                </div>
+            </article>
+
+            <!-- Secondary Grid -->
+            <div class="news-grid">
+                <article class="news-card">
+                    <div class="featured-date">July 5, 2026</div>
+                    <h4>Ezekiela Group hnatlang hlawhtling</h4>
+                    <p>Biak In kawtthler thenfai leh pangpar phun hnatlang tluang takin an nei.</p>
+                    <a href="#" class="read-more">Chhiar rawh →</a>
+                </article>
+                <article class="news-card">
+                    <div class="featured-date">July 1, 2026</div>
+                    <h4>KTP Zaipawl Rawngbawlna zin kawng</h4>
+                    <p>Mizoram Synod Zaipawl intihsiakna hmachhawn turin inbuatsaihna kal mek a ni.</p>
+                    <a href="#" class="read-more">Chhiar rawh →</a>
+                </article>
+            </div>
+        </div>
+
+        <!-- Right Column: Sidebar -->
+        <aside class="sidebar">
+
+            <!-- Group Points Leaderboard -->
+            <div class="widget" id="groups">
+                <h4 class="widget-title">Group Member Dinhmun</h4>
+                <div class="points-list">
+                    <div class="point-item rank-1">
+                        <span>1. Ezekiela Group</span>
+                        <span class="point-score">104</span>
+                    </div>
+                    <div class="point-item">
+                        <span>2. Isaia Group</span>
+                        <span class="point-score">104</span>
+                    </div>
+                    <div class="point-item">
+                        <span>3. Jeremia Group</span>
+                        <span class="point-score">105</span>
+                    </div>
+
+                </div>
+            </div>
+
+
+
+            <!-- Service Schedule -->
+            <div class="widget" id="services">
+                <h4 class="widget-title">Inkhawm Hun</h4>
+                <div class="schedule-list">
+                    <div class="schedule-item">
+                        <div class="schedule-day">Thawhtan Zan</div>
+                        <div class="schedule-name">KTP Inkhawm</div>
+                        <div class="schedule-time">6:30 PM - Biak In</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="schedule-day">Thawhleh Zan</div>
+                        <div class="schedule-name">Kohhran Hmeichhia </div>
+                        <div class="schedule-time">6:30 PM - Biak In</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="schedule-day">Inrinni Zan</div>
+                        <div class="schedule-name">Kohhran Inkhawm & Tawngtai rual</div>
+                        <div class="schedule-time">6:30 PM - Biak In</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Newsletter Download Widget -->
+            <div class="widget" id="downloads"
+                style="background: linear-gradient(135deg, var(--navy-800), var(--sapphire-600)); color: white;">
+                <h4 class="widget-title" style="color: white; border-color: rgba(255,255,255,0.2);">Rabboni News</h4>
+                <p style="font-size: 0.85rem; margin-bottom: 1rem; opacity: 0.9;">Kartin chhuak KTP chanchinbu soft copy
+                    (PDF) tah hian a download theih e.</p>
+                <a href="#" class="btn"
+                    style="background: white; color: var(--navy-900); width: 100%; justify-content: center;">📥 Download
+                    Latest Issue</a>
+            </div>
+
+        </aside>
+        <div>
+            <style>
+                /* ===== DESIGN TOKENS ===== */
+                :root {
+                    --navy-900: #0a1122;
+                    --navy-800: #111c35;
+                    --navy-700: #1e2e54;
+                    --navy-600: #1d3b7a;
+                    --sapphire-600: #2563eb;
+                    --sapphire-500: #3b82f6;
+                    --sapphire-400: #60a5fa;
+                    --sapphire-100: #dbeafe;
+                    --sapphire-50: #eff6ff;
+                    --amber-500: #f59e0b;
+                    --amber-400: #fbbf24;
+                    --amber-300: #fcd34d;
+                    --amber-100: #fef3c7;
+                    --white: #ffffff;
+                    --gray-50: #f8fafc;
+                    --gray-100: #f1f5f9;
+                    --gray-200: #e2e8f0;
+                    --gray-300: #cbd5e1;
+                    --gray-400: #94a3b8;
+                    --gray-500: #64748b;
+                    --gray-600: #475569;
+                    --gray-700: #334155;
+                    --gray-800: #1e293b;
+                    --gray-900: #0f172a;
+                    --surface: var(--white);
+                    --surface-raised: var(--gray-50);
+                    --surface-card: var(--white);
+                    --text-primary: var(--gray-900);
+                    --text-secondary: var(--gray-600);
+                    --text-muted: var(--gray-400);
+                    --border-default: var(--gray-200);
+                    --border-subtle: var(--gray-100);
+                    --radius-sm: 6px;
+                    --radius-md: 12px;
+                    --radius-lg: 16px;
+                    --radius-xl: 24px;
+                    --radius-full: 9999px;
+                    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.06);
+                    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+                    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+                    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+                    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+                }
+
+                /* ===== GROUPS ADDITIONS ===== */
+                .group-card {
+                    background: var(--surface-card);
+                    border: 1px solid var(--border-default);
+                    border-radius: var(--radius-md);
+                    padding: 1.5rem;
+                    margin-bottom: 1.5rem;
+                }
+
+                .group-title {
+                    font-family: 'Cormorant Garamond', serif;
+                    font-size: 1.6rem;
+                    font-weight: 700;
+                    color: var(--sapphire-600);
+                    margin-bottom: 1rem;
+                    border-bottom: 1px solid var(--border-subtle);
+                    padding-bottom: 0.5rem;
+                }
+
+                .group-stats {
+                    display: flex;
+                    gap: 1rem;
+                    margin-bottom: 1rem;
+                    font-size: 0.85rem;
+                    font-weight: 600;
+                    color: var(--text-secondary);
+                    background: var(--surface-raised);
+                    padding: 0.6rem 1rem;
+                    border-radius: var(--radius-sm);
+                }
+
+                .group-stats span {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.3rem;
+                }
+
+                .group-stats strong {
+                    color: var(--text-primary);
+                }
+
+                .group-reps {
+                    font-size: 0.9rem;
+                    margin-bottom: 1.2rem;
+                    line-height: 1.6;
+                    color: var(--text-secondary);
+                }
+
+                .group-reps strong {
+                    color: var(--text-primary);
+                }
+
+                details.member-list {
+                    background: var(--surface-raised);
+                    border: 1px solid var(--border-subtle);
+                    border-radius: var(--radius-sm);
+                    margin-bottom: 0.5rem;
+                    padding: 0.5rem 1rem;
+                }
+
+                summary.member-summary {
+                    font-weight: 600;
+                    cursor: pointer;
+                    color: var(--text-primary);
+                    padding: 0.5rem 0;
+                    outline: none;
+                    transition: color 0.2s;
+                }
+
+                summary.member-summary:hover {
+                    color: var(--sapphire-600);
+                }
+
+                .member-table-wrapper {
+                    overflow-x: auto;
+                    margin-top: 0.5rem;
+                }
+
+                .member-table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    font-size: 0.85rem;
+                    min-width: 600px;
+                }
+
+                .member-table th,
+                .member-table td {
+                    padding: 0.6rem;
+                    text-align: left;
+                    border-bottom: 1px solid var(--border-subtle);
+                    color: var(--text-secondary);
+                }
+
+                .member-table th {
+                    color: var(--text-primary);
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    font-size: 0.75rem;
+                    background: var(--border-subtle);
+                }
+
+                .member-table tr:last-child td {
+                    border-bottom: none;
+                }
+
+                /* ===== RESPONSIVE ===== */
+                @media (max-width: 900px) {
+                    .bio-grid {
+                        grid-template-columns: 1fr;
+                    }
+                }
+
+                @media (max-width: 768px) {
+                    .announcement-bar {
+                        flex-direction: column;
+                        gap: 0.5rem;
+                        text-align: center;
+                    }
+
+                    .header-right,
+                    .nav-links {
+                        display: none;
+                    }
+
+                    .hamburger {
+                        display: block;
+                    }
+
+                    .committee-list {
+                        grid-template-columns: 1fr;
+                    }
+
+                    .group-stats {
+                        flex-direction: column;
+                        gap: 0.5rem;
+                    }
+                }
+            </style>
+            </head>
+
+            <body>
+                <div id="scroll-progress"></div>
+
+
+                <section id="groups" class="bio-section">
+                    <div class="bio-header">
+                        <h3>Member List by Groups</h3>
+                        <span class="bio-subtitle">Isaia, Jeremia, Ezekiela</span>
+                    </div>
+
+                    <!-- ISAIA GROUP -->
+                    <div class="group-card" id="isaia">
+                        <h3 class="group-title">Isaia Group</h3>
+                        <div class="group-stats">
+                            <span><strong>Total:</strong> 104</span>
+                            <span><strong>Mipa:</strong> 68</span>
+                            <span><strong>Hmeichhia:</strong> 36</span>
+                        </div>
+                        <div class="group-reps">
+                            <strong>Branch Representatives:</strong> Tv H. Lalbiaktluanga, Pu Lalrambuatsaiha, Pu
+                            Lalremruata Sailo,
+                            Tv Lalbiaksanga, Nl Zoramthari
+                        </div>
+                        <div class="group-reps">
+                            <strong>Group OB:</strong> Leader - Tv Michael Lalnunmawia, Asst. Leader - Pu Zodinthanga,
+                            Secretary - Tv RL Rosanga,Asst. Secretary - Tv Lalruatfela, Fin. Secretary - Tv Lalbiakmawia
+                            Hnamte, Treasurer - Nl F Lalawmpuii
+                        </div>
+
+                        <details class="member-list">
+                            <summary class="member-summary">Isaia Group - Mipa List (68 Members)</summary>
+                            <div class="member-table-wrapper">
+                                <table class="member-table">
+                                    <tr>
+                                        <th>Sl.No</th>
+                                        <th>Hming</th>
+                                        <th>Nu/Pa/Nupui/C/o</th>
+                                    </tr>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>Albert Lalduhzuala</td>
+                                        <td>Lalrammawia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>Benjamin Lalruatfela</td>
+                                        <td>R. Lalchhuanmawia (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>Benjamin Vanlalfela</td>
+                                        <td>Ramthantluanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td>C. Lalrammawia</td>
+                                        <td>C. Lalrinpuia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>5</td>
+                                        <td>Chingbiaklala</td>
+                                        <td>Ginmuana</td>
+                                    </tr>
+                                    <tr>
+                                        <td>6</td>
+                                        <td>Dingsangliana</td>
+                                        <td>Gochinpauva</td>
+                                    </tr>
+                                    <tr>
+                                        <td>7</td>
+                                        <td>Eric Zothanpuia</td>
+                                        <td>Sub Laltana (Retd)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>8</td>
+                                        <td>F. Lalhmangaihzuala</td>
+                                        <td>F. Vanlalbela</td>
+                                    </tr>
+                                    <tr>
+                                        <td>9</td>
+                                        <td>F. Lallawmawma</td>
+                                        <td>F. Lalhminghlua</td>
+                                    </tr>
+                                    <tr>
+                                        <td>10</td>
+                                        <td>F. Lalrohlukima</td>
+                                        <td>F. Lalmalsawma</td>
+                                    </tr>
+                                    <tr>
+                                        <td>11</td>
+                                        <td>H. Lalramsanga</td>
+                                        <td>H. Lalrinsanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>12</td>
+                                        <td>H. Lalvenhima</td>
+                                        <td>H. Ramdinthara</td>
+                                    </tr>
+                                    <tr>
+                                        <td>13</td>
+                                        <td>H. Zomuansanga</td>
+                                        <td>Upa H.Z Lalbiaksanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>14</td>
+                                        <td>Henry Lalmalsawma</td>
+                                        <td>Vanlalena</td>
+                                    </tr>
+                                    <tr>
+                                        <td>15</td>
+                                        <td>Jacob Nuntharmawia</td>
+                                        <td>K. Lalthantluanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>16</td>
+                                        <td>Jerome Zoliantluanga</td>
+                                        <td>Zoramchhana Vanchhawng</td>
+                                    </tr>
+                                    <tr>
+                                        <td>17</td>
+                                        <td>Joel Biakthankunga</td>
+                                        <td>Lalmuankimi</td>
+                                    </tr>
+                                    <tr>
+                                        <td>18</td>
+                                        <td>K. Hmingthanmawia</td>
+                                        <td>K. Lalbiakmawia (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>19</td>
+                                        <td>K. Zothanpuia</td>
+                                        <td>Robert Lalawmpuia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>20</td>
+                                        <td>Kamzamanga</td>
+                                        <td>T. Chinzathanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>21</td>
+                                        <td>Kapnunmawia</td>
+                                        <td>Khupkhankapa</td>
+                                    </tr>
+                                    <tr>
+                                        <td>22</td>
+                                        <td>Lalhriatpuia</td>
+                                        <td>Lalfamkima</td>
+                                    </tr>
+                                    <tr>
+                                        <td>23</td>
+                                        <td>Lalhruaizela</td>
+                                        <td>Vanlalrema (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>24</td>
+                                        <td>Lallawmawma</td>
+                                        <td>Dimi</td>
+                                    </tr>
+                                    <tr>
+                                        <td>25</td>
+                                        <td>Lallianzuala</td>
+                                        <td>Vanlalhruaia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>26</td>
+                                        <td>Lalnunhlua</td>
+                                        <td>Vanlalsiami</td>
+                                    </tr>
+                                    <tr>
+                                        <td>27</td>
+                                        <td>Lalnunsiama</td>
+                                        <td>H.V Zakunga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>28</td>
+                                        <td>Lalrammawia</td>
+                                        <td>G. Munga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>29</td>
+                                        <td>Lalramsanga Hnamte</td>
+                                        <td>Ramhmachhuana</td>
+                                    </tr>
+                                    <tr>
+                                        <td>30</td>
+                                        <td>Lalremmawia</td>
+                                        <td>Zosangliana</td>
+                                    </tr>
+                                    <tr>
+                                        <td>31</td>
+                                        <td>Lalrinchhana</td>
+                                        <td>Khaizadinga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>32</td>
+                                        <td>Lalrinchhana Samte</td>
+                                        <td>Lalrinliana (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>33</td>
+                                        <td>Lalrinliana</td>
+                                        <td>Upa H. Lalremruata</td>
+                                    </tr>
+                                    <tr>
+                                        <td>34</td>
+                                        <td>Lalrinsanga</td>
+                                        <td>Zothansanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>35</td>
+                                        <td>Lalromawia</td>
+                                        <td>Rosiamliana</td>
+                                    </tr>
+                                    <tr>
+                                        <td>36</td>
+                                        <td>Lalruatfela</td>
+                                        <td>V. Zothansangi</td>
+                                    </tr>
+                                    <tr>
+                                        <td>37</td>
+                                        <td>Lalruatfela Varte</td>
+                                        <td>Rangthanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>38</td>
+                                        <td>Lalthangmawia</td>
+                                        <td>Rotluanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>39</td>
+                                        <td>Lalthlamuana</td>
+                                        <td>Lalrinawma</td>
+                                    </tr>
+                                    <tr>
+                                        <td>40</td>
+                                        <td>Lalzarmawia Hnamte</td>
+                                        <td>Laldikkimi</td>
+                                    </tr>
+                                    <tr>
+                                        <td>41</td>
+                                        <td>Malsawmtluanga</td>
+                                        <td>David Aihmingliama (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>42</td>
+                                        <td>Malsawmtluanga</td>
+                                        <td>Lalrinkima</td>
+                                    </tr>
+                                    <tr>
+                                        <td>43</td>
+                                        <td>Malsawmzuala</td>
+                                        <td>C. Thangvela</td>
+                                    </tr>
+                                    <tr>
+                                        <td>44</td>
+                                        <td>Michael Lalnunmawia</td>
+                                        <td>Thankima</td>
+                                    </tr>
+                                    <tr>
+                                        <td>45</td>
+                                        <td>Moses Lalbiakzuala (Mis)</td>
+                                        <td>Upa H. Zarzoliana</td>
+                                    </tr>
+                                    <tr>
+                                        <td>46</td>
+                                        <td>P.C Lalhriatzuala</td>
+                                        <td>P.C Lalrinsanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>47</td>
+                                        <td>Patric Malsawmdawngzela</td>
+                                        <td>K. Muansanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>48</td>
+                                        <td>R. L. Rosanga</td>
+                                        <td>R. Lalrochhara</td>
+                                    </tr>
+                                    <tr>
+                                        <td>49</td>
+                                        <td>R.K Vanlalawmpuia</td>
+                                        <td>R.K Lalvunga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>50</td>
+                                        <td>Randy Zohmangaiha</td>
+                                        <td>Lalrengzami</td>
+                                    </tr>
+                                    <tr>
+                                        <td>51</td>
+                                        <td>Ricky Lalchhandama</td>
+                                        <td>K.Lalhmangaiha</td>
+                                    </tr>
+                                    <tr>
+                                        <td>52</td>
+                                        <td>S. Vanlalhruaitluanga</td>
+                                        <td>S. Zonunkhuma</td>
+                                    </tr>
+                                    <tr>
+                                        <td>53</td>
+                                        <td>S.K. Muana</td>
+                                        <td>T. Khuma</td>
+                                    </tr>
+                                    <tr>
+                                        <td>54</td>
+                                        <td>Samuel Lalngaizuala</td>
+                                        <td>R. Lalrinsanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>55</td>
+                                        <td>Samuel Zothansanga</td>
+                                        <td>Upa V. Zonunsanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>56</td>
+                                        <td>T. Vanlalhruaia</td>
+                                        <td>Tlanghaia (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>57</td>
+                                        <td>Thangchhuanlala</td>
+                                        <td>Kapthanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>58</td>
+                                        <td>Thangmina</td>
+                                        <td>Sanggina</td>
+                                    </tr>
+                                    <tr>
+                                        <td>59</td>
+                                        <td>Thangthawntluanga</td>
+                                        <td>Ngaihvungi</td>
+                                    </tr>
+                                    <tr>
+                                        <td>60</td>
+                                        <td>Thianlala</td>
+                                        <td>Chingi</td>
+                                    </tr>
+                                    <tr>
+                                        <td>61</td>
+                                        <td>V. Sangkima</td>
+                                        <td>T. K Thawnga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>62</td>
+                                        <td>Vanlalbiakmawia Hnamte</td>
+                                        <td>H. Vanlalruata</td>
+                                    </tr>
+                                    <tr>
+                                        <td>63</td>
+                                        <td>Vanlalhriatrenga</td>
+                                        <td>Laltlanzara</td>
+                                    </tr>
+                                    <tr>
+                                        <td>64</td>
+                                        <td>Vanneihsanga</td>
+                                        <td>Laithangvunga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>65</td>
+                                        <td>Zion Lalrinchhana</td>
+                                        <td>Laldawnglina</td>
+                                    </tr>
+                                    <tr>
+                                        <td>66</td>
+                                        <td>Zodinthanga</td>
+                                        <td>Lalrinchhana</td>
+                                    </tr>
+                                    <tr>
+                                        <td>67</td>
+                                        <td>Zohmingsanga</td>
+                                        <td>Zammunga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>68</td>
+                                        <td>Zothansanga</td>
+                                        <td>Lalngilneia</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </details>
+
+                        <details class="member-list">
+                            <summary class="member-summary">Isaia Group - Hmeichhia List (36 Members)</summary>
+                            <div class="member-table-wrapper">
+                                <table class="member-table">
+                                    <tr>
+                                        <th>Sl.No</th>
+                                        <th>Hming</th>
+                                        <th>Nu/Pa/Nupui/C/o</th>
+                                    </tr>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>C. Lalruatpuii</td>
+                                        <td>C. Vanlalawia (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>C. Siamkimi</td>
+                                        <td>Khamhauva</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>Elizabeth Lalbiakmawii</td>
+                                        <td>Lalbiaknii Ralte</td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td>F. Lalawmpuii</td>
+                                        <td>F. Lalmalsawma</td>
+                                    </tr>
+                                    <tr>
+                                        <td>5</td>
+                                        <td>Gabriella Lalruatsangi</td>
+                                        <td>Raldangliana</td>
+                                    </tr>
+                                    <tr>
+                                        <td>6</td>
+                                        <td>H. Laltlanhlui</td>
+                                        <td>Upa David H. Lawmkima</td>
+                                    </tr>
+                                    <tr>
+                                        <td>7</td>
+                                        <td>H.V. Lalrempuii</td>
+                                        <td>H.V. Lalfakmawia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>8</td>
+                                        <td>H.V. Lalramdinthari</td>
+                                        <td>Upa H.V Lalremruata</td>
+                                    </tr>
+                                    <tr>
+                                        <td>9</td>
+                                        <td>Helen Ngaimuansiami</td>
+                                        <td>Lalkhawdina</td>
+                                    </tr>
+                                    <tr>
+                                        <td>10</td>
+                                        <td>Jenny Lalruatmawii</td>
+                                        <td>Laltlanthanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>11</td>
+                                        <td>K. Lallawmzuali</td>
+                                        <td>K. Lalmuanpuia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>12</td>
+                                        <td>Kimbiakchungi</td>
+                                        <td>Zamkhawthanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>13</td>
+                                        <td>Kimlianmawii</td>
+                                        <td>Khamsongen</td>
+                                    </tr>
+                                    <tr>
+                                        <td>14</td>
+                                        <td>Lalbiakzami</td>
+                                        <td>Lalrinkima</td>
+                                    </tr>
+                                    <tr>
+                                        <td>15</td>
+                                        <td>Lallawmsangi</td>
+                                        <td>Khamminliana</td>
+                                    </tr>
+                                    <tr>
+                                        <td>16</td>
+                                        <td>Lalngurpuii</td>
+                                        <td>R. Malsawmtluanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>17</td>
+                                        <td>Lalnunpuii (Mami)</td>
+                                        <td>Malsawma Ngente</td>
+                                    </tr>
+                                    <tr>
+                                        <td>18</td>
+                                        <td>Lalrinkimi</td>
+                                        <td>Vanrammawia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>19</td>
+                                        <td>Lalrinsangi</td>
+                                        <td>C. Lalremmawii</td>
+                                    </tr>
+                                    <tr>
+                                        <td>20</td>
+                                        <td>Lalrinsangi</td>
+                                        <td>Zathansanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>21</td>
+                                        <td>Lalrohlui</td>
+                                        <td>Lalthanhawla</td>
+                                    </tr>
+                                    <tr>
+                                        <td>22</td>
+                                        <td>Lalrosangi</td>
+                                        <td>Lalromawia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>23</td>
+                                        <td>Nancy Ngailawmkimi</td>
+                                        <td>T.K. Siama</td>
+                                    </tr>
+                                    <tr>
+                                        <td>24</td>
+                                        <td>Nancy Zonunmawii</td>
+                                        <td>P. Lalnunmawia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>25</td>
+                                        <td>Nemthangi</td>
+                                        <td>Laihmingthanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>26</td>
+                                        <td>Ngaimuanchingi</td>
+                                        <td>Gosuanmung</td>
+                                    </tr>
+                                    <tr>
+                                        <td>27</td>
+                                        <td>Niangphaneih</td>
+                                        <td>Khamhauva</td>
+                                    </tr>
+                                    <tr>
+                                        <td>28</td>
+                                        <td>Ningnunsiami</td>
+                                        <td>T. K. Lala</td>
+                                    </tr>
+                                    <tr>
+                                        <td>29</td>
+                                        <td>P.C. Lalrempuii</td>
+                                        <td>P.C Hezekia (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>30</td>
+                                        <td>Ramengmawii</td>
+                                        <td>Nuchhungi</td>
+                                    </tr>
+                                    <tr>
+                                        <td>31</td>
+                                        <td>Thanglalnemi</td>
+                                        <td>Gosuanmung</td>
+                                    </tr>
+                                    <tr>
+                                        <td>32</td>
+                                        <td>Vanlalhmangaihzuali</td>
+                                        <td>Malsawmtluangi (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>33</td>
+                                        <td>Vanlalmuanzuali</td>
+                                        <td>Lalrokaia (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>34</td>
+                                        <td>Zamnunmawii</td>
+                                        <td>Ginzatuna</td>
+                                    </tr>
+                                    <tr>
+                                        <td>35</td>
+                                        <td>Zomuani</td>
+                                        <td>E.K. Lianthanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>36</td>
+                                        <td>Zonuntluangi</td>
+                                        <td>Lalmalsawmi</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </details>
+                    </div>
+
+                    <!-- JEREMIA GROUP -->
+                    <div class="group-card" id="jeremia">
+                        <h3 class="group-title">Jeremia Group</h3>
+                        <div class="group-stats">
+                            <span><strong>Total:</strong> 105</span>
+                            <span><strong>Mipa:</strong> 67</span>
+                            <span><strong>Hmeichhia:</strong> 38</span>
+                        </div>
+                        <div class="group-reps">
+                            <strong>Branch Representatives:</strong> Pu H. Lalhriatpuia, Tv F. Lalmuanzuala, Pu
+                            Lalruatfela, Nl
+                            Esther Lalrindiki
+                        </div>
+                        <div class="group-reps">
+                            <strong>Group OB:</strong> Leader - Pu Alfred Biakthansanga, Asst. Leader - Tv Malsawmkima,
+                            Secretary - Tv Lalhriatzuala,Asst. Secretary - Tv Lalduhtluanga, Fin. Secretary - Tv
+                            Lalramnghahmawia, Treasurer - Nl Vanlalnunhlui Hlondo
+                        </div>
+
+                        <details class="member-list">
+                            <summary class="member-summary">Jeremia Group - Mipa List (67 Members)</summary>
+                            <div class="member-table-wrapper">
+                                <table class="member-table">
+                                    <tr>
+                                        <th>Sl.No</th>
+                                        <th>Hming</th>
+                                        <th>Nu/Pa/Nupui/C/o</th>
+                                    </tr>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>Alex K. Zomuanpuia</td>
+                                        <td>K. Lalrinhlua</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>Alfred Biakthansanga</td>
+                                        <td>Lalthanhawla</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>Andrew Lalthazuala</td>
+                                        <td>K. Lalhmangaiha</td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td>Andrew Lalnunsanga</td>
+                                        <td>P. Lalnunmawia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>5</td>
+                                        <td>Bonny Lalhruaitluanga</td>
+                                        <td>Lalfamkima</td>
+                                    </tr>
+                                    <tr>
+                                        <td>6</td>
+                                        <td>C. Hmingthansanga</td>
+                                        <td>C. Vanlalawia (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>7</td>
+                                        <td>CS Laltanpuia</td>
+                                        <td>Laithankunga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>8</td>
+                                        <td>Dingmuanlala</td>
+                                        <td>Zamkhawthanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>9</td>
+                                        <td>Eddie Lalruatsanga</td>
+                                        <td>Vanrammawia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>10</td>
+                                        <td>F. Laldinpuia</td>
+                                        <td>F. Lalhmachhuana</td>
+                                    </tr>
+                                    <tr>
+                                        <td>11</td>
+                                        <td>F. Ramdinzauva</td>
+                                        <td>F. Lalmalsawma</td>
+                                    </tr>
+                                    <tr>
+                                        <td>12</td>
+                                        <td>H. Vanlalbiakhlua</td>
+                                        <td>H. Vanlalruata</td>
+                                    </tr>
+                                    <tr>
+                                        <td>13</td>
+                                        <td>Henry Lalzemawia</td>
+                                        <td>JH Lianvela</td>
+                                    </tr>
+                                    <tr>
+                                        <td>14</td>
+                                        <td>HV Lalbiakthanga</td>
+                                        <td>HV Lalthianghlima</td>
+                                    </tr>
+                                    <tr>
+                                        <td>15</td>
+                                        <td>HV Lalchhanchhuaha</td>
+                                        <td>HV Lalbiaktluanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>16</td>
+                                        <td>Isak Malsawmhlua</td>
+                                        <td>Biaktluanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>17</td>
+                                        <td>Isak Malsawmtluanga</td>
+                                        <td>V. Zonunkhuma (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>18</td>
+                                        <td>Israel Malsawmtluanga</td>
+                                        <td>Lalsangzuala</td>
+                                    </tr>
+                                    <tr>
+                                        <td>19</td>
+                                        <td>Joseph Lalrinawma</td>
+                                        <td>Judithi Lalawfeli</td>
+                                    </tr>
+                                    <tr>
+                                        <td>20</td>
+                                        <td>Joseph Zonunthara</td>
+                                        <td>V. Kawlkhuma</td>
+                                    </tr>
+                                    <tr>
+                                        <td>21</td>
+                                        <td>K. Lalbiaktluanga</td>
+                                        <td>K. Lalbiakmawia (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>22</td>
+                                        <td>K. Lalchhuanmawia</td>
+                                        <td>K. Lalchhuansanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>23</td>
+                                        <td>K. Muanlala</td>
+                                        <td>Khamhauva</td>
+                                    </tr>
+                                    <tr>
+                                        <td>24</td>
+                                        <td>Khaiminliana</td>
+                                        <td>Pausiamliana</td>
+                                    </tr>
+                                    <tr>
+                                        <td>25</td>
+                                        <td>Khamminliana</td>
+                                        <td>Ginneihlala</td>
+                                    </tr>
+                                    <tr>
+                                        <td>26</td>
+                                        <td>L. Thuamremsanga</td>
+                                        <td>L. Khaizadinga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>27</td>
+                                        <td>Lalawmpuia (O.P.A)</td>
+                                        <td>Malsawmtluangi</td>
+                                    </tr>
+                                    <tr>
+                                        <td>28</td>
+                                        <td>Lalbeiseia</td>
+                                        <td>N. Biakluni</td>
+                                    </tr>
+                                    <tr>
+                                        <td>29</td>
+                                        <td>Lalchhanchhuaha</td>
+                                        <td>Lalmuankimi</td>
+                                    </tr>
+                                    <tr>
+                                        <td>30</td>
+                                        <td>Lalchhandama</td>
+                                        <td>G. Munga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>31</td>
+                                        <td>Lalduhtluanga</td>
+                                        <td>K. Lalmuanpuia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>32</td>
+                                        <td>Lalhmingmawia</td>
+                                        <td>Ngaibiki</td>
+                                    </tr>
+                                    <tr>
+                                        <td>33</td>
+                                        <td>Lalhriatzuala</td>
+                                        <td>Laldawngliana</td>
+                                    </tr>
+                                    <tr>
+                                        <td>34</td>
+                                        <td>Lallawmkima</td>
+                                        <td>Lalrromawia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>35</td>
+                                        <td>Lallianzuala (Maliana)</td>
+                                        <td>Zammunga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>36</td>
+                                        <td>Lalngaihzuala</td>
+                                        <td>Laldingliana</td>
+                                    </tr>
+                                    <tr>
+                                        <td>37</td>
+                                        <td>Lalramnghahmawia</td>
+                                        <td>Zothansanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>38</td>
+                                        <td>Lalrinngheta</td>
+                                        <td>Dimdeihluni</td>
+                                    </tr>
+                                    <tr>
+                                        <td>39</td>
+                                        <td>Lalrinthanga</td>
+                                        <td>Toyanath Sherma</td>
+                                    </tr>
+                                    <tr>
+                                        <td>40</td>
+                                        <td>Lalrohlua</td>
+                                        <td>Lalrokaia (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>41</td>
+                                        <td>Lalruatpuia</td>
+                                        <td>Lalthanhawla</td>
+                                    </tr>
+                                    <tr>
+                                        <td>42</td>
+                                        <td>Lalthawmmawia</td>
+                                        <td>Upa HV Lalremruata</td>
+                                    </tr>
+                                    <tr>
+                                        <td>43</td>
+                                        <td>Lalthlamuana</td>
+                                        <td>Malsawmdawngzeli</td>
+                                    </tr>
+                                    <tr>
+                                        <td>44</td>
+                                        <td>Lalventluanga</td>
+                                        <td>Malsawma Ngente</td>
+                                    </tr>
+                                    <tr>
+                                        <td>45</td>
+                                        <td>Lianthangpuia</td>
+                                        <td>L. Khaizadinga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>46</td>
+                                        <td>Malsawmkima</td>
+                                        <td>Upa HV Lalremruata</td>
+                                    </tr>
+                                    <tr>
+                                        <td>47</td>
+                                        <td>Malsawmkima</td>
+                                        <td>Zosangliana</td>
+                                    </tr>
+                                    <tr>
+                                        <td>48</td>
+                                        <td>Malsawmkima (Kimkimtea)</td>
+                                        <td>David Aihmingliana (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>49</td>
+                                        <td>Michael Lalnunmawia</td>
+                                        <td>Lalthankima</td>
+                                    </tr>
+                                    <tr>
+                                        <td>50</td>
+                                        <td>Michael Liansangzela</td>
+                                        <td>Dimi</td>
+                                    </tr>
+                                    <tr>
+                                        <td>51</td>
+                                        <td>Mungbiaksanga</td>
+                                        <td>Thangkhanlala</td>
+                                    </tr>
+                                    <tr>
+                                        <td>52</td>
+                                        <td>P.C. Lalpekhlua</td>
+                                        <td>PC Lalnunngila (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>53</td>
+                                        <td>Pauhauliana</td>
+                                        <td>Kapthansanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>54</td>
+                                        <td>RK Zoremsanga</td>
+                                        <td>RK Lalvunga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>55</td>
+                                        <td>S. Lalthansanga</td>
+                                        <td>S. Pachhunga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>56</td>
+                                        <td>Samuel Lalhmangaihzuala</td>
+                                        <td>Laltlankima</td>
+                                    </tr>
+                                    <tr>
+                                        <td>57</td>
+                                        <td>T. Liana</td>
+                                        <td>Ngaizuali</td>
+                                    </tr>
+                                    <tr>
+                                        <td>58</td>
+                                        <td>Thangmuankima</td>
+                                        <td>Lalneihthanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>59</td>
+                                        <td>TK Muanga</td>
+                                        <td>Ginzatuna</td>
+                                    </tr>
+                                    <tr>
+                                        <td>60</td>
+                                        <td>V. Zonuntluanga</td>
+                                        <td>Upa V Zonunsanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>61</td>
+                                        <td>Vanlalpeka Samte</td>
+                                        <td>Lalmalsawma (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>62</td>
+                                        <td>Vanlalpekhlua</td>
+                                        <td>Laltlanzara</td>
+                                    </tr>
+                                    <tr>
+                                        <td>63</td>
+                                        <td>Vanneihkima</td>
+                                        <td>K. Hmingsawizauvi</td>
+                                    </tr>
+                                    <tr>
+                                        <td>64</td>
+                                        <td>Zorempuia</td>
+                                        <td>Lalngilneia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>65</td>
+                                        <td>Zoremsiama</td>
+                                        <td>Ramdinthari</td>
+                                    </tr>
+                                    <tr>
+                                        <td>66</td>
+                                        <td>Zosangzela</td>
+                                        <td>R. Lalrinsanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>67</td>
+                                        <td>Zothansanga</td>
+                                        <td>Vanlalsawmi Hnamte</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </details>
+
+                        <details class="member-list">
+                            <summary class="member-summary">Jeremia Group - Hmeichhia List (38 Members)</summary>
+                            <div class="member-table-wrapper">
+                                <table class="member-table">
+                                    <tr>
+                                        <th>Sl.No</th>
+                                        <th>Hming</th>
+                                        <th>Nu/Pa/Nupui/C/o</th>
+                                    </tr>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>Biaknunzuali</td>
+                                        <td>Lalbiakliana</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>C. Liansangpuii</td>
+                                        <td>C. Lalruatpuia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>Emmy Lalhmingmawii</td>
+                                        <td>Lalbiaknii Ralte</td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td>Esther Lalruatsangi</td>
+                                        <td>HV Lalfakmawia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>5</td>
+                                        <td>Florence Malsawmzeli</td>
+                                        <td>Lalrinchhana Samte</td>
+                                    </tr>
+                                    <tr>
+                                        <td>6</td>
+                                        <td>Freda Lalngaihzuali</td>
+                                        <td>Rosangpuia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>7</td>
+                                        <td>H. Lalnunpuii (Tetei)</td>
+                                        <td>Roluahpuia (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>8</td>
+                                        <td>H. Lalruatsangi</td>
+                                        <td>H. Lalramnghaka</td>
+                                    </tr>
+                                    <tr>
+                                        <td>9</td>
+                                        <td>H. Lalruatsangi</td>
+                                        <td>Upa David H. Lawmkima</td>
+                                    </tr>
+                                    <tr>
+                                        <td>10</td>
+                                        <td>H. Laltlankimi</td>
+                                        <td>Zion Vanlalzauva</td>
+                                    </tr>
+                                    <tr>
+                                        <td>11</td>
+                                        <td>H. Vanlalnghaki</td>
+                                        <td>Upa Lalduhawma</td>
+                                    </tr>
+                                    <tr>
+                                        <td>12</td>
+                                        <td>Jenny Zomuansangi</td>
+                                        <td>Vanneihkima</td>
+                                    </tr>
+                                    <tr>
+                                        <td>13</td>
+                                        <td>Jessica Lalparmawii</td>
+                                        <td>Lalpanliana</td>
+                                    </tr>
+                                    <tr>
+                                        <td>14</td>
+                                        <td>Jessica Zoramthari</td>
+                                        <td>Raldangliana</td>
+                                    </tr>
+                                    <tr>
+                                        <td>15</td>
+                                        <td>Laldinsangi</td>
+                                        <td>Lalngaizuala</td>
+                                    </tr>
+                                    <tr>
+                                        <td>16</td>
+                                        <td>Lalengzami</td>
+                                        <td>R. Lalchawimawia (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>17</td>
+                                        <td>Lalhlimpuii</td>
+                                        <td>R. Thangchhuana</td>
+                                    </tr>
+                                    <tr>
+                                        <td>18</td>
+                                        <td>Lalhriatpuii</td>
+                                        <td>R. Malsawmtluanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>19</td>
+                                        <td>Lalkhawngaihzuali</td>
+                                        <td>Ramdinthari</td>
+                                    </tr>
+                                    <tr>
+                                        <td>20</td>
+                                        <td>Lallawmawmi</td>
+                                        <td>Ramhmachhuana</td>
+                                    </tr>
+                                    <tr>
+                                        <td>21</td>
+                                        <td>Lallawmawmi Hlawndo</td>
+                                        <td>Lalrinawma Hlawndo</td>
+                                    </tr>
+                                    <tr>
+                                        <td>22</td>
+                                        <td>Lalmuankimi</td>
+                                        <td>Lawmzuala Kawlni</td>
+                                    </tr>
+                                    <tr>
+                                        <td>23</td>
+                                        <td>Lalremruati</td>
+                                        <td>Malsawmtluangi (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>24</td>
+                                        <td>Lalthanzami (Miss)</td>
+                                        <td>H. Lalnuntluanga (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>25</td>
+                                        <td>Laltlanpari</td>
+                                        <td>Lalrinmawia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>26</td>
+                                        <td>Laltlanthangi</td>
+                                        <td>Zohmingliana</td>
+                                    </tr>
+                                    <tr>
+                                        <td>27</td>
+                                        <td>Liansangpuii</td>
+                                        <td>Lalzamawia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>28</td>
+                                        <td>R. Lalhlimpuii</td>
+                                        <td>R. Lalrochhara</td>
+                                    </tr>
+                                    <tr>
+                                        <td>29</td>
+                                        <td>R. Lalremdiki</td>
+                                        <td>Lalrokaia (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>30</td>
+                                        <td>Ramengzauvi</td>
+                                        <td>Lalrinchhana</td>
+                                    </tr>
+                                    <tr>
+                                        <td>31</td>
+                                        <td>Ramropuii Ralte</td>
+                                        <td>R. Zohmingthanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>32</td>
+                                        <td>Rebek Ngainunfeli</td>
+                                        <td>V. Sangkima</td>
+                                    </tr>
+                                    <tr>
+                                        <td>33</td>
+                                        <td>S. Vanlallawmzuali</td>
+                                        <td>S. Zonunkhuma</td>
+                                    </tr>
+                                    <tr>
+                                        <td>34</td>
+                                        <td>Vanlalnunhlui</td>
+                                        <td>Lalduhawma Hlondo</td>
+                                    </tr>
+                                    <tr>
+                                        <td>35</td>
+                                        <td>Vanlalruati</td>
+                                        <td>Lalromawia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>36</td>
+                                        <td>Zomuanpuii</td>
+                                        <td>Lalromawia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>37</td>
+                                        <td>Zonunthari</td>
+                                        <td>Lalmalsawmi</td>
+                                    </tr>
+                                    <tr>
+                                        <td>38</td>
+                                        <td>Zothanmawii</td>
+                                        <td>C. Thangvela</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </details>
+                    </div>
+
+                    <!-- EZEKIELA GROUP -->
+                    <div class="group-card" id="ezekiela">
+                        <h3 class="group-title">Ezekiela Group</h3>
+                        <div class="group-stats">
+                            <span><strong>Total:</strong> 104</span>
+                            <span><strong>Mipa:</strong> 67</span>
+                            <span><strong>Hmeichhia:</strong> 37</span>
+                        </div>
+                        <div class="group-reps">
+                            <strong>Branch Representatives:</strong> Pu Lalnunsanga, Pu Aldrin Lalruatfela, Tv
+                            Ramngaihawma, Nl
+                            Jacinta Lalnunsangi, Nl Vanlalmuanpuii
+                        </div>
+                        <div class="group-reps">
+                            <strong>Group OB:</strong> Leader - Pu Malsawmzuala, Asst. Leader - Tv Malsawmdawngliana,
+                            Secretary - Tv Lalrinawma,Asst. Secretary - Tv Zozemawia, Fin. Secretary - Tv Zomuansanga,
+                            Treasurer - Nl Lalhlimawmi
+                        </div>
+
+                        <details class="member-list">
+                            <summary class="member-summary">Ezekiela Group - Mipa List (67 Members)</summary>
+                            <div class="member-table-wrapper">
+                                <table class="member-table">
+                                    <tr>
+                                        <th>Sl.No</th>
+                                        <th>Hming</th>
+                                        <th>Nu/Pa/Nupui/C/o</th>
+                                    </tr>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>C. Lalbiakmawia (Miss.)</td>
+                                        <td>C. Pachhunga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>C. Lalhmunmawia</td>
+                                        <td>Sangthanpuii</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>C. Lalruatkima</td>
+                                        <td>C. Thangvela</td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td>Chhuanhmingthanga</td>
+                                        <td>C. Remmawii</td>
+                                    </tr>
+                                    <tr>
+                                        <td>5</td>
+                                        <td>Chinzosang</td>
+                                        <td>Gosuanmung</td>
+                                    </tr>
+                                    <tr>
+                                        <td>6</td>
+                                        <td>Edward Lalmuanpuia</td>
+                                        <td>Lalbiaknii Ralte</td>
+                                    </tr>
+                                    <tr>
+                                        <td>7</td>
+                                        <td>Elvis Dalsianmuana</td>
+                                        <td>Lalkhawdina</td>
+                                    </tr>
+                                    <tr>
+                                        <td>8</td>
+                                        <td>F. Lalchhanhima</td>
+                                        <td>F. Lalmalsawma</td>
+                                    </tr>
+                                    <tr>
+                                        <td>9</td>
+                                        <td>F. Laldinsanga</td>
+                                        <td>F. Lalhmachhuana</td>
+                                    </tr>
+                                    <tr>
+                                        <td>10</td>
+                                        <td>F. Lalhruaitluanga</td>
+                                        <td>F. Vanlalbela</td>
+                                    </tr>
+                                    <tr>
+                                        <td>11</td>
+                                        <td>Francis Thanbanglova</td>
+                                        <td>Lalrinhlua (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>12</td>
+                                        <td>Ginlallawma</td>
+                                        <td>Khupkhankapa</td>
+                                    </tr>
+                                    <tr>
+                                        <td>13</td>
+                                        <td>H. Lalfamkima</td>
+                                        <td>H. Ramdinthara</td>
+                                    </tr>
+                                    <tr>
+                                        <td>14</td>
+                                        <td>H. Lalruatsanga</td>
+                                        <td>H. Lalhmingthanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>15</td>
+                                        <td>HV Lalrinthanga</td>
+                                        <td>Upa HV Lalremruata</td>
+                                    </tr>
+                                    <tr>
+                                        <td>16</td>
+                                        <td>Jonathan MS Dawngzela</td>
+                                        <td>David Aihmingliana (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>17</td>
+                                        <td>K. Lalnunthara</td>
+                                        <td>K. Lalbiakmawia (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>18</td>
+                                        <td>K. Muanlala</td>
+                                        <td>Khamhauva</td>
+                                    </tr>
+                                    <tr>
+                                        <td>19</td>
+                                        <td>K. Muansanga</td>
+                                        <td>Ramtharnghaki</td>
+                                    </tr>
+                                    <tr>
+                                        <td>20</td>
+                                        <td>K. Vanneihtluanga</td>
+                                        <td>Robert Lalawmpuia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>21</td>
+                                        <td>Kaprozama</td>
+                                        <td>Laihmingthanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>22</td>
+                                        <td>Khamlaljohn</td>
+                                        <td>Khamhauva</td>
+                                    </tr>
+                                    <tr>
+                                        <td>23</td>
+                                        <td>Lalbiakenga</td>
+                                        <td>JH Lianvela</td>
+                                    </tr>
+                                    <tr>
+                                        <td>24</td>
+                                        <td>Lalbiakkima Hnamte</td>
+                                        <td>Upa H. Zarzoliana</td>
+                                    </tr>
+                                    <tr>
+                                        <td>25</td>
+                                        <td>Lalbiakmawia Tlau</td>
+                                        <td>Tlanghaia (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>26</td>
+                                        <td>Lalchhanchhuaha</td>
+                                        <td>Lalbiakliana</td>
+                                    </tr>
+                                    <tr>
+                                        <td>27</td>
+                                        <td>Lalchhandama</td>
+                                        <td>Roluahpuia (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>28</td>
+                                        <td>Lalchhandama</td>
+                                        <td>Lalbiakdika</td>
+                                    </tr>
+                                    <tr>
+                                        <td>29</td>
+                                        <td>Laldintluanga</td>
+                                        <td>Lalngaizuala</td>
+                                    </tr>
+                                    <tr>
+                                        <td>30</td>
+                                        <td>Lalduhkima</td>
+                                        <td>Zohmingliana</td>
+                                    </tr>
+                                    <tr>
+                                        <td>31</td>
+                                        <td>Lalfakzuala</td>
+                                        <td>Malsawma Ngente</td>
+                                    </tr>
+                                    <tr>
+                                        <td>32</td>
+                                        <td>Lalhmachhuana</td>
+                                        <td>Zosangliana</td>
+                                    </tr>
+                                    <tr>
+                                        <td>33</td>
+                                        <td>Lallawmawma</td>
+                                        <td>T. Khuma</td>
+                                    </tr>
+                                    <tr>
+                                        <td>34</td>
+                                        <td>Lallawmtluanga</td>
+                                        <td>G. Munga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>35</td>
+                                        <td>Lallawmzuala</td>
+                                        <td>Lalzarzova</td>
+                                    </tr>
+                                    <tr>
+                                        <td>36</td>
+                                        <td>Lalmuanpuia</td>
+                                        <td>Lalthankima</td>
+                                    </tr>
+                                    <tr>
+                                        <td>37</td>
+                                        <td>Lalrammawia</td>
+                                        <td>Nuchhungi</td>
+                                    </tr>
+                                    <tr>
+                                        <td>38</td>
+                                        <td>Lalremruata</td>
+                                        <td>Zammunga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>39</td>
+                                        <td>Lalremruata (Rema)</td>
+                                        <td>Biakliani</td>
+                                    </tr>
+                                    <tr>
+                                        <td>40</td>
+                                        <td>Lalremruata Hlawndo</td>
+                                        <td>Lalduhawma Hlawndo (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>41</td>
+                                        <td>Lalrinawma</td>
+                                        <td>Ramdinthari</td>
+                                    </tr>
+                                    <tr>
+                                        <td>42</td>
+                                        <td>Lalrinchhana</td>
+                                        <td>Dimdeihluni</td>
+                                    </tr>
+                                    <tr>
+                                        <td>43</td>
+                                        <td>Lalrindika</td>
+                                        <td>Vanlalena</td>
+                                    </tr>
+                                    <tr>
+                                        <td>44</td>
+                                        <td>Lalrinpuia Hnamte</td>
+                                        <td>Lalrinfela Hnamte</td>
+                                    </tr>
+                                    <tr>
+                                        <td>45</td>
+                                        <td>Lalruatkima</td>
+                                        <td>Zothansanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>46</td>
+                                        <td>Lalruatkima Varte</td>
+                                        <td>Rangthanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>47</td>
+                                        <td>Laltlanthanga</td>
+                                        <td>Vungsiama</td>
+                                    </tr>
+                                    <tr>
+                                        <td>48</td>
+                                        <td>Liansanglura</td>
+                                        <td>L. Khaizadinga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>49</td>
+                                        <td>Malsawmdawnglina</td>
+                                        <td>Tlangmawii</td>
+                                    </tr>
+                                    <tr>
+                                        <td>50</td>
+                                        <td>Malsawmdawngzela</td>
+                                        <td>Raldangliana</td>
+                                    </tr>
+                                    <tr>
+                                        <td>51</td>
+                                        <td>Malsawmzuala</td>
+                                        <td>Laldingliana</td>
+                                    </tr>
+                                    <tr>
+                                        <td>52</td>
+                                        <td>N. Lalnuntluanga</td>
+                                        <td>P. Lalnunmawia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>53</td>
+                                        <td>PC Lalremruata</td>
+                                        <td>PC Malsawma</td>
+                                    </tr>
+                                    <tr>
+                                        <td>54</td>
+                                        <td>PC Lalrinngheta</td>
+                                        <td>PC Hezekia (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>55</td>
+                                        <td>Ramnghahmawia</td>
+                                        <td>Biakhruaii</td>
+                                    </tr>
+                                    <tr>
+                                        <td>56</td>
+                                        <td>S. Ngaihthanga</td>
+                                        <td>B. Thawnchina</td>
+                                    </tr>
+                                    <tr>
+                                        <td>57</td>
+                                        <td>T. Muansanga</td>
+                                        <td>TK Siama</td>
+                                    </tr>
+                                    <tr>
+                                        <td>58</td>
+                                        <td>Thangbiakdika</td>
+                                        <td>Ginzatuna</td>
+                                    </tr>
+                                    <tr>
+                                        <td>59</td>
+                                        <td>Thangmuanlala</td>
+                                        <td>Sanggina</td>
+                                    </tr>
+                                    <tr>
+                                        <td>60</td>
+                                        <td>Thangsawnlala</td>
+                                        <td>Pausiamliana</td>
+                                    </tr>
+                                    <tr>
+                                        <td>61</td>
+                                        <td>V. Lalnunfela</td>
+                                        <td>V. Zonunkhuma (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>62</td>
+                                        <td>Vanlalawmpuia</td>
+                                        <td>Lalmuankimi</td>
+                                    </tr>
+                                    <tr>
+                                        <td>63</td>
+                                        <td>Zochhuanmawia</td>
+                                        <td>Lalthazovi</td>
+                                    </tr>
+                                    <tr>
+                                        <td>64</td>
+                                        <td>Zomuanpuia</td>
+                                        <td>Lalmalsawmi</td>
+                                    </tr>
+                                    <tr>
+                                        <td>65</td>
+                                        <td>Zomuansanga</td>
+                                        <td>Lalmuankimi</td>
+                                    </tr>
+                                    <tr>
+                                        <td>66</td>
+                                        <td>Zothanpuia Samte</td>
+                                        <td>Lalrinchhana Samte</td>
+                                    </tr>
+                                    <tr>
+                                        <td>67</td>
+                                        <td>Zozemawia</td>
+                                        <td>Vanlalrema (L)</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </details>
+
+                        <details class="member-list">
+                            <summary class="member-summary">Ezekiela Group - Hmeichhia List (37 Members)</summary>
+                            <div class="member-table-wrapper">
+                                <table class="member-table">
+                                    <tr>
+                                        <th>Sl.No</th>
+                                        <th>Hming</th>
+                                        <th>Nu/Pa/Nupui/C/o</th>
+                                    </tr>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>Baby Lalhruaitluangi</td>
+                                        <td>H. Laltlankima</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>Bethy Thanghluni</td>
+                                        <td>E.K. Lianthanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>C. Lalfakzuali</td>
+                                        <td>C. Vanlalawia (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td>C. Lalrozuali</td>
+                                        <td>C. Lalruatpuia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>5</td>
+                                        <td>Elena Zothanpuii</td>
+                                        <td>Vanlalsawmi Hnamte</td>
+                                    </tr>
+                                    <tr>
+                                        <td>6</td>
+                                        <td>Emily Lalramtluangi</td>
+                                        <td>Lalrammawia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>7</td>
+                                        <td>H. Lalruatfeli</td>
+                                        <td>Upa David H. Lawmkima</td>
+                                    </tr>
+                                    <tr>
+                                        <td>8</td>
+                                        <td>H. Rosangzeli</td>
+                                        <td>H. Lalrinsanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>9</td>
+                                        <td>H. Vanmalsawmi</td>
+                                        <td>Upa Lalduhawma</td>
+                                    </tr>
+                                    <tr>
+                                        <td>10</td>
+                                        <td>H.V. Lalchhanchhuahi</td>
+                                        <td>H.V. Zakunga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>11</td>
+                                        <td>Hani Vanlalpeki</td>
+                                        <td>Toyanath Sherma</td>
+                                    </tr>
+                                    <tr>
+                                        <td>12</td>
+                                        <td>Hmingthanmawii</td>
+                                        <td>Lalthanhawla</td>
+                                    </tr>
+                                    <tr>
+                                        <td>13</td>
+                                        <td>HV. Laltlanhlui</td>
+                                        <td>HV. Lalbiaktluanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>14</td>
+                                        <td>Janet Lalremruati</td>
+                                        <td>Ramhmachhuana</td>
+                                    </tr>
+                                    <tr>
+                                        <td>15</td>
+                                        <td>Joicy Chingbiakdiki</td>
+                                        <td>Dimi</td>
+                                    </tr>
+                                    <tr>
+                                        <td>16</td>
+                                        <td>K. Lalnunpuii</td>
+                                        <td>K. Lalchhuansanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>17</td>
+                                        <td>K. Lalramdinmawii</td>
+                                        <td>K. Lalmuanpuia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>18</td>
+                                        <td>Lalbiakhlui</td>
+                                        <td>Lalromawia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>19</td>
+                                        <td>Lalchhandami</td>
+                                        <td>Lalbiaktluanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>20</td>
+                                        <td>Lalduhawmi</td>
+                                        <td>Lalrokaia (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>21</td>
+                                        <td>Lalhlimawmi</td>
+                                        <td>R. Lalrinsanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>22</td>
+                                        <td>Lalhmingmawii</td>
+                                        <td>Rangthanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>23</td>
+                                        <td>Lalhmingmawii</td>
+                                        <td>Vanrammawia</td>
+                                    </tr>
+                                    <tr>
+                                        <td>24</td>
+                                        <td>Lalmuanpuii</td>
+                                        <td>Laltlanzara</td>
+                                    </tr>
+                                    <tr>
+                                        <td>25</td>
+                                        <td>Lalnunsiami</td>
+                                        <td>G. Munga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>26</td>
+                                        <td>Lalramchhani</td>
+                                        <td>Lawmzuala Kawlni</td>
+                                    </tr>
+                                    <tr>
+                                        <td>27</td>
+                                        <td>Lalthanpari</td>
+                                        <td>Zothansanga</td>
+                                    </tr>
+                                    <tr>
+                                        <td>28</td>
+                                        <td>Laltlanmawii</td>
+                                        <td>H. Vanlalruata</td>
+                                    </tr>
+                                    <tr>
+                                        <td>29</td>
+                                        <td>Magdalene Lalhmingmawii</td>
+                                        <td>Zoramchhana Vanchhawng</td>
+                                    </tr>
+                                    <tr>
+                                        <td>30</td>
+                                        <td>PC. Lalhriatpuii</td>
+                                        <td>PC. Lalnunngila (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>31</td>
+                                        <td>PC. Lalremsangi</td>
+                                        <td>Zothansangi</td>
+                                    </tr>
+                                    <tr>
+                                        <td>32</td>
+                                        <td>Ramropuii Hrahsel</td>
+                                        <td>Zohmingliana</td>
+                                    </tr>
+                                    <tr>
+                                        <td>33</td>
+                                        <td>Ruthy Lalhruaitluangi</td>
+                                        <td>R. Lalchhuanmawia (L)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>34</td>
+                                        <td>Selena Vanlalruatfeli</td>
+                                        <td>S. Vanlalrinchhana</td>
+                                    </tr>
+                                    <tr>
+                                        <td>35</td>
+                                        <td>Siamrinpuii</td>
+                                        <td>V. Sangkima</td>
+                                    </tr>
+                                    <tr>
+                                        <td>36</td>
+                                        <td>Susana Lallawmawmi</td>
+                                        <td>Lalliantluangi</td>
+                                    </tr>
+                                    <tr>
+                                        <td>37</td>
+                                        <td>Zomuansangi</td>
+                                        <td>Lalngilneia</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </details>
+                    </div>
+                </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" id="contact">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h3>KTP Sihphir Venghlun Branch</h3>
+                <p>Presbyterian Church of India, Mizoram Synod hnuaia thalaite rawngbawlna pawl. Dt 4.6.2012-a din a ni.
+                    Krista ta ni tura thalaite hruai leh Kohhran kutke ni tura inbuatsaih.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Hmun Pawimawh</h4>
+                <ul>
+                    <li><a href="#">Mizoram Synod</a></li>
+                    <li><a href="#">Central KTP Website</a></li>
+                    <li><a href="#">Kristian Thalai</a></li>
+                    <li><a href="#">Synod Hospital Durtlang</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Group Te</h4>
+                <ul>
+                    <li><a href="#">Ezekiela Group</a></li>
+                    <li><a href="#">Isaia Group</a></li>
+                    <li><a href="#">jeremia Group</a></li>
+
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Biakpawhna</h4>
+                <ul>
+                    <li>Sihphir Venghlun, Aizawl</li>
+                    <li>Mizoram - 796015</li>
+                    <li>Email: ktpsihphirvenghlun@gmail.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>&copy; 2026 KTP Sihphir Venghlun Branch. All rights reserved.</div>
+            <div>"Rawngbawl tura chhandam"</div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // 1. Live Aizawl Clock (IST: UTC+5:30)
+        function updateClock() {
+            const now = new Date();
+            const options = { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true };
+            const timeStr = now.toLocaleTimeString('en-US', options);
+            const clockEl = document.getElementById('clock');
+            if(clockEl) clockEl.textContent = `Aizawl Time: ${timeStr}`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // 2. Dark/Light Mode Toggle with LocalStorage
+        const themeBtn = document.getElementById('themeBtn');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeText = document.getElementById('themeText');
+        const body = document.body;
+
+        const currentTheme = localStorage.getItem('ktp_theme') || 'light';
+        if (currentTheme === 'dark') {
+            body.classList.add('dark');
+            themeIcon.textContent = '☀️';
+            themeText.textContent = 'Light Mode';
+        }
+
+        themeBtn.addEventListener('click', () => {
+            body.classList.toggle('dark');
+            const isDark = body.classList.contains('dark');
+            localStorage.setItem('ktp_theme', isDark ? 'dark' : 'light');
+            themeIcon.textContent = isDark ? '☀️' : '🌙';
+            themeText.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+        });
+
+        // 3. Scroll Progress Indicator
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollHeight = (document.documentElement.scrollHeight || document.body.scrollHeight) - document.documentElement.clientHeight;
+            const scrollPercent = (scrollTop / scrollHeight) * 100;
+            document.getElementById('scroll-progress').style.width = scrollPercent + '%';
+        });
+
+        // 4. Mobile Menu Toggle
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburgerBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+            hamburgerBtn.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+        });
+
+            let installPrompt;
+            const installBtn = document.getElementById('installBtn');
+
+            window.addEventListener('beforeinstallprompt', (event) => {
+                event.preventDefault();
+                installPrompt = event;
+                installBtn.hidden = false;
+            });
+
+            installBtn.addEventListener('click', async () => {
+                if (!installPrompt) return;
+                installPrompt.prompt();
+                await installPrompt.userChoice;
+                installPrompt = null;
+                installBtn.hidden = true;
+            });
+
+            window.addEventListener('appinstalled', () => {
+                installBtn.hidden = true;
+                installPrompt = null;
+            });
+
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('./sw.js').catch((error) => {
+                        console.error('Service worker registration failed:', error);
+                    });
+                });
+            }
+    </script>
+</body>
+
+</html>
